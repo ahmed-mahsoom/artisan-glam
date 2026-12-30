@@ -1,0 +1,56 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ivory: #FAF6F0;
+  --color-champagne: #E9DCCB;
+  --color-mocha: #8A7062;
+  --color-espresso: #382A26;
+  --color-dusty-rose: #B99B88;
+
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+@layer base {
+  html {
+    background-color: #FAF6F0;
+    color: #382A26;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    overflow-x: hidden;
+    line-height: 1.65;
+    letter-spacing: 0.01em;
+  }
+
+  h1, h2, h3, h4, .font-serif {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    letter-spacing: -0.015em;
+  }
+
+  :focus-visible {
+    outline: 2px solid #8A7062;
+    outline-offset: 3px;
+  }
+}
+
+/* Editorial hairline divider */
+.editorial-rule {
+  height: 1px;
+  background-color: rgba(56, 42, 38, 0.14);
+}
+
+/* Custom subtle date/time input styling for editorial consistency */
+input[type="date"],
+input[type="time"] {
+  color-scheme: light;
+}
