@@ -3,10 +3,10 @@ import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { ChevronLeft, ChevronRight, Expand, X } from 'lucide-react';
 import {
   GALLERY_FILTERS,
-  GALLERY_ITEMS,
   type GalleryCategory,
   type GalleryItem,
 } from '../data/gallery';
+import { loadGalleryItems, subscribeGalleryUpdates } from '../data/galleryStore';
 import { EditorialReveal, LUXURY_EASE } from './motion/EditorialMotion';
 
 interface GallerySectionProps {
@@ -14,14 +14,23 @@ interface GallerySectionProps {
 }
 
 export function GallerySection({ onRequestLook }: GallerySectionProps) {
+  const [galleryItems, setGalleryItems] = useState<GalleryItem[]>(() =>
+    loadGalleryItems()
+  );
   const [activeFilter, setActiveFilter] = useState<GalleryCategory>('all');
   const [selectedItem, setSelectedItem] = useState<GalleryItem | null>(null);
   const prefersReduced = useReducedMotion();
 
+  useEffect(() => {
+    return subscribeGalleryUpdates(() => {
+      setGalleryItems(loadGalleryItems());
+    });
+  }, []);
+
   const filteredItems =
     activeFilter === 'all'
-      ? GALLERY_ITEMS
-      : GALLERY_ITEMS.filter((item) => item.category === activeFilter);
+      ? galleryItems
+      : galleryItems.filter((item) => item.category === activeFilter);
 
   const selectedIndex = selectedItem
     ? filteredItems.findIndex((item) => item.id === selectedItem.id)

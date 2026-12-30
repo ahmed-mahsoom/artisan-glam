@@ -37,7 +37,7 @@ export const STUDIO_CONFIG = {
    * will still open WhatsApp with the full formatted enquiry message populated.
    */
   whatsapp: {
-    phoneNumber: '',
+    phoneNumber: '+91 9895134737',
     displayLabel: 'WhatsApp Concierge (Number configurable in src/config/studio.ts)',
     defaultGreeting:
       'Hello ARTISAN GLAM, I would like to enquire about an at-home beauty appointment and personalised quotation.',

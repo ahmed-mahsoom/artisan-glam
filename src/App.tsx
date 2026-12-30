@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { MotionConfig, useReducedMotion } from 'framer-motion';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
@@ -12,10 +12,31 @@ import { ServiceAreasSection } from './components/ServiceAreasSection';
 import { BookingSection } from './components/BookingSection';
 import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
+import { AdminPage } from './components/AdminPage';
 
 export function App() {
   const [selectedService, setSelectedService] = useState<string>('Bridal Henna');
+  const [isAdminRoute, setIsAdminRoute] = useState<boolean>(
+    () => typeof window !== 'undefined' && window.location.hash === '#admin'
+  );
   const prefersReduced = useReducedMotion();
+
+  useEffect(() => {
+    const syncRoute = () => setIsAdminRoute(window.location.hash === '#admin');
+    window.addEventListener('hashchange', syncRoute);
+    return () => window.removeEventListener('hashchange', syncRoute);
+  }, []);
+
+  if (isAdminRoute) {
+    return (
+      <AdminPage
+        onBackToSite={() => {
+          window.location.hash = '';
+          setIsAdminRoute(false);
+        }}
+      />
+    );
+  }
 
   const scrollToSection = (selector: string) => {
     const el = document.querySelector(selector);
