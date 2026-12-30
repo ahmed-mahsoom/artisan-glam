@@ -5,7 +5,7 @@ export function Footer() {
   const whatsAppUrl = buildWhatsAppUrl(STUDIO_CONFIG.whatsapp.defaultGreeting);
 
   return (
-    <footer className="border-t border-[#E9DCCB]/20 bg-[#382A26] py-16 text-[#FAF6F0] sm:py-20">
+    <footer className="border-t border-[#E9DCCB]/20 bg-[#382A26] py-12 text-[#FAF6F0] sm:py-20">
       <div className="mx-auto max-w-7xl px-6 sm:px-10 lg:px-12">
         <div className="grid gap-12 border-b border-[#FAF6F0]/12 pb-14 lg:grid-cols-12">
           {/* Brand Wordmark & Statement */}
@@ -27,7 +27,7 @@ export function Footer() {
             </p>
             <nav
               aria-label="Footer navigation"
-              className="mt-5 grid grid-cols-2 gap-y-3 text-xs uppercase tracking-[0.18em]"
+              className="mt-5 grid grid-cols-2 gap-y-3.5 text-xs uppercase tracking-[0.18em] sm:gap-y-3"
             >
               {STUDIO_CONFIG.navigation.map((item) => (
                 <a
@@ -75,7 +75,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-8 flex flex-col items-start justify-between gap-4 text-[11px] tracking-[0.14em] text-[#E9DCCB]/65 sm:flex-row sm:items-center">
+        <div className="mt-8 flex flex-col items-center justify-between gap-3 text-center text-[11px] tracking-[0.14em] text-[#E9DCCB]/65 sm:flex-row sm:items-center sm:gap-4 sm:text-left">
           <p>
             &copy; {STUDIO_CONFIG.brand.copyrightYear} {STUDIO_CONFIG.brand.name}. All
             rights reserved.

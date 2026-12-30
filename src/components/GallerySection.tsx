@@ -86,7 +86,7 @@ export function GallerySection({ onRequestLook }: GallerySectionProps) {
             <div
               role="tablist"
               aria-label="Filter portfolio by category"
-              className="inline-flex border border-[#382A26]/15 bg-[#E9DCCB]/30 p-1"
+              className="inline-flex max-w-full overflow-x-auto border border-[#382A26]/15 bg-[#E9DCCB]/30 p-1"
             >
               {GALLERY_FILTERS.map((filter) => {
                 const isActive = activeFilter === filter.id;
@@ -97,7 +97,7 @@ export function GallerySection({ onRequestLook }: GallerySectionProps) {
                     role="tab"
                     aria-selected={isActive}
                     onClick={() => setActiveFilter(filter.id)}
-                    className={`relative cursor-pointer px-5 py-2 text-[11px] uppercase tracking-[0.2em] transition-colors duration-300 ${
+                    className={`relative shrink-0 cursor-pointer px-3.5 py-2.5 text-[10px] uppercase tracking-[0.18em] transition-colors duration-300 sm:px-5 sm:py-2 sm:text-[11px] sm:tracking-[0.2em] ${
                       isActive ? 'text-[#FAF6F0]' : 'text-[#382A26]/75 hover:text-[#382A26]'
                     }`}
                   >
@@ -123,7 +123,7 @@ export function GallerySection({ onRequestLook }: GallerySectionProps) {
         {/* Masonry Editorial Grid (preserving original image proportions) */}
         <motion.div
           layout={!prefersReduced}
-          className="mt-14 columns-1 gap-6 space-y-6 sm:columns-2 lg:columns-3"
+          className="mt-10 columns-2 gap-3 space-y-3 sm:mt-14 sm:columns-2 sm:gap-6 sm:space-y-6 lg:columns-3"
         >
           <AnimatePresence mode="popLayout">
             {filteredItems.map((item) => (
@@ -167,17 +167,17 @@ export function GallerySection({ onRequestLook }: GallerySectionProps) {
                   </div>
                 </button>
 
-                <figcaption className="flex items-baseline justify-between gap-4 border-t border-[#382A26]/10 bg-[#FAF6F0] px-5 py-4">
-                  <div>
-                    <p className="font-serif text-lg text-[#382A26]">{item.title}</p>
-                    <p className="mt-0.5 text-[11px] uppercase tracking-[0.18em] text-[#8A7062]">
+                <figcaption className="flex items-baseline justify-between gap-2 border-t border-[#382A26]/10 bg-[#FAF6F0] px-3 py-3 sm:gap-4 sm:px-5 sm:py-4">
+                  <div className="min-w-0">
+                    <p className="truncate font-serif text-sm text-[#382A26] sm:text-lg">{item.title}</p>
+                    <p className="mt-0.5 truncate text-[10px] uppercase tracking-[0.14em] text-[#8A7062] sm:text-[11px] sm:tracking-[0.18em]">
                       {item.categoryLabel}
                     </p>
                   </div>
                   <button
                     type="button"
                     onClick={() => setSelectedItem(item)}
-                    className="shrink-0 cursor-pointer text-[10px] uppercase tracking-[0.2em] text-[#8A7062] underline-offset-4 transition-colors hover:text-[#382A26] hover:underline"
+                    className="hidden shrink-0 cursor-pointer text-[10px] uppercase tracking-[0.2em] text-[#8A7062] underline-offset-4 transition-colors hover:text-[#382A26] hover:underline sm:inline-block"
                   >
                     Inspect
                   </button>
@@ -208,7 +208,7 @@ export function GallerySection({ onRequestLook }: GallerySectionProps) {
               exit={prefersReduced ? { opacity: 0 } : { opacity: 0, scale: 0.97, y: 12 }}
               transition={{ duration: prefersReduced ? 0 : 0.35, ease: LUXURY_EASE }}
               onClick={(e) => e.stopPropagation()}
-              className="relative flex max-h-[92vh] w-full max-w-5xl flex-col overflow-hidden border border-[#E9DCCB]/20 bg-[#FAF6F0] text-[#382A26] shadow-2xl lg:grid lg:grid-cols-12"
+              className="relative flex max-h-[92vh] w-full max-w-5xl flex-col overflow-y-auto border border-[#E9DCCB]/20 bg-[#FAF6F0] text-[#382A26] shadow-2xl lg:grid lg:grid-cols-12 lg:overflow-hidden"
             >
               {/* Lightbox Image Area — original proportions preserved */}
               <div className="relative flex items-center justify-center bg-[#382A26] p-4 sm:p-6 lg:col-span-8">

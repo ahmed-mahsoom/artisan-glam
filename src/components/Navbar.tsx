@@ -53,11 +53,11 @@ export function Navbar({ onBookClick }: NavbarProps) {
       <header
         className={`fixed inset-x-0 top-0 z-40 transition-all duration-500 ${
           scrolled
-            ? 'border-b border-[#382A26]/12 bg-[#FAF6F0]/95 py-4 text-[#382A26] shadow-[0_6px_30px_rgba(56,42,38,0.05)] backdrop-blur-md'
-            : 'bg-gradient-to-b from-[#382A26]/55 via-[#382A26]/22 to-transparent py-6 text-[#FAF6F0]'
+            ? 'border-b border-[#382A26]/12 bg-[#FAF6F0]/95 py-3.5 sm:py-4 text-[#382A26] shadow-[0_6px_30px_rgba(56,42,38,0.05)] backdrop-blur-md'
+            : 'bg-gradient-to-b from-[#382A26]/55 via-[#382A26]/22 to-transparent py-4 sm:py-6 text-[#FAF6F0]'
         }`}
       >
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-6 sm:px-10 lg:px-12">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 sm:px-10 lg:px-12">
           {/* Brand Wordmark */}
           <a
             href="#home"
@@ -72,7 +72,7 @@ export function Navbar({ onBookClick }: NavbarProps) {
               {STUDIO_CONFIG.brand.name}
             </span>
             <span
-              className={`text-[9px] uppercase tracking-[0.34em] transition-colors duration-300 ${
+              className={`text-[8px] uppercase tracking-[0.2em] transition-colors duration-300 sm:text-[9px] sm:tracking-[0.34em] ${
                 scrolled ? 'text-[#8A7062]' : 'text-[#E9DCCB]/85'
               }`}
             >

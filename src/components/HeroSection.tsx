@@ -19,7 +19,7 @@ export function HeroSection({
     <section
       id="home"
       aria-label="Hero showcase"
-      className="relative flex min-h-[92vh] items-end overflow-hidden bg-[#382A26] pb-16 pt-32 text-[#FAF6F0] sm:min-h-screen sm:items-center sm:pb-20 sm:pt-28"
+      className="relative flex min-h-[100svh] items-end overflow-hidden bg-[#382A26] pb-12 pt-28 text-[#FAF6F0] sm:min-h-screen sm:items-center sm:pb-20 sm:pt-28"
     >
       {/* Editorial Background Photography */}
       <motion.div
@@ -64,7 +64,7 @@ export function HeroSection({
             initial={prefersReduced ? false : { opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: prefersReduced ? 0 : 0.85, delay: 0.22, ease: LUXURY_EASE }}
-            className="font-serif text-4xl leading-[1.05] tracking-[-0.02em] text-[#FAF6F0] sm:text-6xl lg:text-[4.55rem]"
+            className="font-serif text-[clamp(2.25rem,10vw,3.5rem)] leading-[1.06] tracking-[-0.02em] text-[#FAF6F0] sm:text-6xl sm:leading-[1.05] lg:text-[4.55rem]"
           >
             Luxury Beauty,
             <span className="block italic text-[#E9DCCB]">
@@ -94,7 +94,7 @@ export function HeroSection({
               onClick={onBookAppointment}
               whileHover={prefersReduced ? undefined : { y: -2 }}
               whileTap={prefersReduced ? undefined : { scale: 0.985 }}
-              className="inline-flex cursor-pointer items-center justify-center gap-3 bg-[#FAF6F0] px-7 py-4 text-xs font-medium uppercase tracking-[0.22em] text-[#382A26] transition-colors duration-300 hover:bg-[#E9DCCB]"
+              className="inline-flex min-h-[48px] cursor-pointer items-center justify-center gap-3 bg-[#FAF6F0] px-7 py-3.5 text-xs font-medium uppercase tracking-[0.22em] text-[#382A26] transition-colors duration-300 hover:bg-[#E9DCCB] sm:py-4"
             >
               <span>Book Your Appointment</span>
               <ArrowDownRight className="h-4 w-4" aria-hidden="true" />
@@ -105,7 +105,7 @@ export function HeroSection({
               onClick={onExploreServices}
               whileHover={prefersReduced ? undefined : { y: -2 }}
               whileTap={prefersReduced ? undefined : { scale: 0.985 }}
-              className="inline-flex cursor-pointer items-center justify-center border border-[#FAF6F0]/55 bg-[#382A26]/25 px-7 py-4 text-xs font-medium uppercase tracking-[0.22em] text-[#FAF6F0] backdrop-blur-sm transition-colors duration-300 hover:border-[#E9DCCB] hover:bg-[#FAF6F0]/12"
+              className="inline-flex min-h-[48px] cursor-pointer items-center justify-center border border-[#FAF6F0]/55 bg-[#382A26]/25 px-7 py-3.5 text-xs font-medium uppercase tracking-[0.22em] text-[#FAF6F0] backdrop-blur-sm transition-colors duration-300 hover:border-[#E9DCCB] hover:bg-[#FAF6F0]/12 sm:py-4"
             >
               Explore Services
             </motion.button>
