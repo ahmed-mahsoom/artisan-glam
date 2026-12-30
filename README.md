@@ -83,6 +83,24 @@ npm run build
 npm run preview
 ```
 
+## Admin Page (`/#admin`)
+
+A built-in gallery admin page is available at `/#admin` to **add, edit, reorder, and remove** gallery images (via image URL or device upload), export `gallery.json`, or reset back to defaults.
+
+### Environment Variable Setup
+
+1. Copy `.env.example` to `.env` (already ignored by `.gitignore`):
+   ```bash
+   cp .env.example .env
+   ```
+2. Set your password in `.env`:
+   ```env
+   VITE_ADMIN_PASSWORD=your-strong-password
+   ```
+3. On **Vercel**, add `VITE_ADMIN_PASSWORD` under **Project Settings → Environment Variables** before deploying.
+
+> **Security Note:** Because this is a static Vite frontend, any `VITE_*` variable is bundled into the client build and acts as a lightweight UI gate — not true backend authentication. Also, gallery edits are saved in the browser's `localStorage`; use **Export JSON** to save changes permanently in `src/data/gallery.ts`.
+
 ## Configuration
 
 All central brand details, navigation links, service areas, contact info, and WhatsApp booking settings live in [`src/config/studio.ts`](src/config/studio.ts).

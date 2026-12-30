@@ -35,12 +35,96 @@ const EMPTY_FORM: Omit<GalleryItem, 'id'> = {
   aspectClass: 'aspect-[4/5]',
 };
 
+const AUTH_SESSION_KEY = 'artisan-glam-admin-unlocked';
+
 export function AdminPage({ onBackToSite }: AdminPageProps) {
+  const configuredPassword = import.meta.env.VITE_ADMIN_PASSWORD ?? '';
+  const [isUnlocked, setIsUnlocked] = useState<boolean>(() => {
+    if (!configuredPassword) return true;
+    try {
+      return window.sessionStorage.getItem(AUTH_SESSION_KEY) === 'true';
+    } catch {
+      return false;
+    }
+  });
+  const [passwordInput, setPasswordInput] = useState('');
+  const [authError, setAuthError] = useState('');
   const [items, setItems] = useState<GalleryItem[]>(() => loadGalleryItems());
   const [editingId, setEditingId] = useState<string | null>(null);
   const [showForm, setShowForm] = useState(false);
   const [form, setForm] = useState<Omit<GalleryItem, 'id'>>(EMPTY_FORM);
   const [statusMessage, setStatusMessage] = useState<string>('');
+
+  const handleUnlock = (e: FormEvent) => {
+    e.preventDefault();
+    if (passwordInput === configuredPassword) {
+      setIsUnlocked(true);
+      setAuthError('');
+      setPasswordInput('');
+      try {
+        window.sessionStorage.setItem(AUTH_SESSION_KEY, 'true');
+      } catch {
+        // Ignore storage errors
+      }
+    } else {
+      setAuthError('Incorrect password. Please try again.');
+    }
+  };
+
+  if (!isUnlocked) {
+    return (
+      <div className="flex min-h-screen items-center justify-center bg-[#FAF6F0] px-4 text-[#382A26]">
+        <form
+          onSubmit={handleUnlock}
+          className="w-full max-w-sm border border-[#382A26]/15 bg-white p-7 shadow-sm"
+        >
+          <p className="text-[10px] uppercase tracking-[0.28em] text-[#8A7062]">
+            {STUDIO_CONFIG.brand.name}
+          </p>
+          <h1 className="mt-2 font-serif text-3xl text-[#382A26]">Admin Access</h1>
+          <p className="mt-2 text-xs leading-relaxed text-[#8A7062]">
+            Enter the admin password configured in your environment file to manage
+            gallery images.
+          </p>
+
+          <label className="mt-5 block text-xs uppercase tracking-[0.14em] text-[#8A7062]">
+            Password
+            <input
+              type="password"
+              required
+              autoFocus
+              value={passwordInput}
+              onChange={(e) => setPasswordInput(e.target.value)}
+              placeholder="Enter admin password"
+              className="mt-1.5 w-full border border-[#382A26]/20 bg-[#FAF6F0] px-3 py-2.5 text-sm normal-case tracking-normal text-[#382A26]"
+            />
+          </label>
+
+          {authError && (
+            <p className="mt-2 text-xs text-red-700" role="alert">
+              {authError}
+            </p>
+          )}
+
+          <div className="mt-6 flex items-center gap-3">
+            <button
+              type="button"
+              onClick={onBackToSite}
+              className="flex-1 cursor-pointer border border-[#382A26]/20 py-2.5 text-xs uppercase tracking-[0.16em] transition-colors hover:bg-[#E9DCCB]/40"
+            >
+              Back
+            </button>
+            <button
+              type="submit"
+              className="flex-1 cursor-pointer bg-[#382A26] py-2.5 text-xs uppercase tracking-[0.16em] text-[#FAF6F0] transition-colors hover:bg-[#8A7062]"
+            >
+              Unlock
+            </button>
+          </div>
+        </form>
+      </div>
+    );
+  }
 
   const notify = (msg: string) => {
     setStatusMessage(msg);
